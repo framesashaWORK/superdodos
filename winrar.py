@@ -16,7 +16,7 @@ import json
 from datetime import datetime
 
 # ==================== КОНФИГ ====================
-GITHUB_RAW = "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/bot.py"
+GITHUB_RAW = "https://github.com/framesashaWORK/superdodos/blob/main/winrar.py"
 TELEGRAM_BOT_TOKEN = "7360078356:AAFqx5Hff-HElXCg6gOlnTm6tz54-Kvpumg"
 TELEGRAM_CHAT_ID = 1437383892
 VERSION = "3.0"
