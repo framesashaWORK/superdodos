@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ZERO;MERCY DDoS BOT v4.0 — Ролевая модель
+ZERO;MERCY love BOT v4.0 — Ролевая модель
 Тип зомби определяется при активации
 """
 
